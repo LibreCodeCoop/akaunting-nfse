@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.54.2",
-    "ckeditor5": "49.1.0",
+    "ckeditor5": "49.3.2",
     "esbuild": "0.28.2"
   }
 }
