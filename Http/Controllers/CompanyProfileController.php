@@ -11,6 +11,7 @@ use App\Models\Auth\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Modules\Nfse\Listeners\RecordSubmittedCompany;
 use Modules\Nfse\Support\NfseCompanyProfileCatalog;
 use Modules\Nfse\Support\NfseCompanyProfileManager;
 
@@ -30,6 +31,7 @@ final class CompanyProfileController extends Controller
         NfseCompanyProfileCatalog $catalog,
         NfseCompanyProfileManager $manager,
     ): JsonResponse {
+        RecordSubmittedCompany::restore($request, $this->selectedCompanyId());
         $data = $request->validate($this->rules($request, true));
         $companyId = (int) $data['company_id'];
         $this->assertSelectedCompany($companyId);
@@ -57,6 +59,7 @@ final class CompanyProfileController extends Controller
     ): JsonResponse {
         $this->assertSelectedCompany($companyId);
         $catalog->assertAccessible($this->operator(), $companyId);
+        RecordSubmittedCompany::restore($request, $this->selectedCompanyId());
         $data = $request->validate($this->rules($request, false));
         $file = $request->file('pfx_file');
 
