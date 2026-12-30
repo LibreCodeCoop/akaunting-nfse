@@ -320,6 +320,17 @@ class Command
 {
 }
 
+namespace Illuminate\Routing\Events;
+
+class RouteMatched
+{
+    /** @var \Illuminate\Routing\Route */
+    public $route;
+
+    /** @var \Illuminate\Http\Request */
+    public $request;
+}
+
 namespace Illuminate\Foundation\Support\Providers;
 
 class EventServiceProvider extends \Illuminate\Support\ServiceProvider
