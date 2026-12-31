@@ -8,15 +8,20 @@ declare(strict_types=1);
 namespace Modules\Nfse\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as Provider;
+use Illuminate\Routing\Events\RouteMatched;
 use Modules\Nfse\Listeners\AppendFiscalProfileToApiResource;
 use Modules\Nfse\Listeners\EmitNfseBeforeDocumentSend;
 use Modules\Nfse\Listeners\PersistContactFiscalProfile;
 use Modules\Nfse\Listeners\PersistItemFiscalProfile;
 use Modules\Nfse\Listeners\PersistNativeCategoryIssuance;
+use Modules\Nfse\Listeners\RecordSubmittedCompany;
 
 class Event extends Provider
 {
     protected $listen = [
+        RouteMatched::class => [
+            RecordSubmittedCompany::class . '@record',
+        ],
         'App\\Events\\Setting\\CategoryCreating' => [
             PersistNativeCategoryIssuance::class . '@creating',
         ],
