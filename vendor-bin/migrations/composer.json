@@ -18,6 +18,9 @@
                     "PKSA-4m8w-st5d-6d84": "Akaunting runs Laravel 10, which requires Carbon 2; the fix exists only in Carbon 3.17.0. Test tooling only, not packaged."
                 }
             }
+        },
+        "platform": {
+            "php": "8.2.31"
         }
     }
 }
