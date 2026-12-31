@@ -7,7 +7,14 @@ multi-ecosystem-groups:
 
 updates:
   - package-ecosystem: composer
-    directory: /
+    directories:
+      - /
+      - /vendor-bin/behat
+      - /vendor-bin/migrations
+      - /vendor-bin/php-cs-fixer
+      - /vendor-bin/php-scoper
+      - /vendor-bin/phpunit
+      - /vendor-bin/psalm
     patterns: ["*"]
     multi-ecosystem-group: all-dependencies
     labels:
@@ -15,6 +22,20 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+    labels:
+      - dependencies
+
+  - package-ecosystem: npm
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+    labels:
+      - dependencies
+
+  - package-ecosystem: docker-compose
+    directory: /deploy/openbao
     patterns: ["*"]
     multi-ecosystem-group: all-dependencies
     labels:
