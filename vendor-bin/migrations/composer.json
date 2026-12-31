@@ -8,6 +8,16 @@
         "phpunit/phpunit": "^11.0"
     },
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-b3p7-s4gx-q5h5": "Akaunting runs Laravel 10, which requires Carbon 2; the fix exists only in Carbon 3.17.0. Test tooling only, not packaged.",
+                    "PKSA-nd2j-dhbc-377c": "Akaunting runs Laravel 10, which requires Carbon 2; the fix exists only in Carbon 3.17.0. Test tooling only, not packaged.",
+                    "PKSA-f7y1-63y2-26n7": "Akaunting runs Laravel 10, which requires Carbon 2; the fix exists only in Carbon 3.17.0. Test tooling only, not packaged.",
+                    "PKSA-4m8w-st5d-6d84": "Akaunting runs Laravel 10, which requires Carbon 2; the fix exists only in Carbon 3.17.0. Test tooling only, not packaged."
+                }
+            }
+        }
     }
 }
