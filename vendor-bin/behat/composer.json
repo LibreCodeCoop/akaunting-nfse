@@ -4,7 +4,7 @@
     "type": "project",
     "require-dev": {
         "behat/behat": "^4.0",
-        "guzzlehttp/guzzle": "^7.9"
+        "guzzlehttp/guzzle": "^8.9"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
