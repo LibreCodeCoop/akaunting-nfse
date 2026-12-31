@@ -1,17 +1,21 @@
 version: 2
+
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: daily
+
 updates:
   - package-ecosystem: composer
     directory: /
-    schedule:
-      interval: daily
-    open-pull-requests-limit: 10
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     labels:
       - dependencies
 
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: daily
-    open-pull-requests-limit: 10
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     labels:
       - dependencies
