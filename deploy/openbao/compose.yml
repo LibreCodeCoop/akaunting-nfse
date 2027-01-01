@@ -7,7 +7,7 @@ name: nfse-secrets
 
 services:
   openbao:
-    image: openbao/openbao:2.7.1@sha256:6d2b93856e3fcf7b18ad855a0b51eaba474dc8b79cf554379ea32034797d2acf
+    image: openbao/openbao:2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908
     restart: unless-stopped
     command: [server]
     environment:

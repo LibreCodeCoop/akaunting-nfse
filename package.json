@@ -15,7 +15,7 @@
     "build:email-editor": "node scripts/build-email-editor.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.54.2",
+    "@playwright/test": "^1.66.1",
     "ckeditor5": "49.3.2",
     "esbuild": "0.28.2"
   }
